@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EKTA Ladies Beauty Parlor and Academy – Premium beauty services and professional makeup training courses for women.">
+    <title>EKTA Ladies Beauty Parlor & Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Auth Modal Overlay -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-modal" id="authModal">
+            <button class="auth-close" id="authClose">&times;</button>
+            <!-- Sign In Form -->
+            <div class="auth-form" id="signInForm">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to access all our services</p>
+                </div>
+                <form onsubmit="handleSignIn(event)">
+                    <div class="form-group">
+                        <label for="signInEmail">Email Address</label>
+                        <input type="email" id="signInEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signInPassword">Password</label>
+                        <input type="password" id="signInPassword" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" onclick="showSignUp()">Sign Up</a></p>
+                </form>
+            </div>
+            <!-- Sign Up Form -->
+            <div class="auth-form hidden" id="signUpForm">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p>Join EKTA for exclusive beauty services</p>
+                </div>
+                <form onsubmit="handleSignUp(event)">
+                    <div class="form-group">
+                        <label for="signUpName">Full Name</label>
+                        <input type="text" id="signUpName" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signUpEmail">Email Address</label>
+                        <input type="email" id="signUpEmail" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signUpPhone">Phone Number</label>
+                        <input type="tel" id="signUpPhone" placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signUpPassword">Password</label>
+                        <input type="password" id="signUpPassword" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="showSignIn()">Sign In</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="auth-overlay" id="bookingOverlay">
+        <div class="auth-modal booking-modal">
+            <button class="auth-close" onclick="closeBookingModal()">&times;</button>
+            <div class="auth-header">
+                <h2>Book Appointment</h2>
+                <p id="bookingPackageName">Package Name</p>
+            </div>
+            <form onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label for="bookingDate">Preferred Date</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookingTime">Preferred Time</label>
+                    <select id="bookingTime" required>
+                        <option value="">Select a time slot</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookingNotes">Special Requests (Optional)</label>
+                    <textarea id="bookingNotes" rows="3" placeholder="Any special requests or notes..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Course Enrollment Modal -->
+    <div class="auth-overlay" id="enrollOverlay">
+        <div class="auth-modal booking-modal">
+            <button class="auth-close" onclick="closeEnrollModal()">&times;</button>
+            <div class="auth-header">
+                <h2>Enroll in Course</h2>
+                <p>Professional Makeup & Beauty Training</p>
+            </div>
+            <form onsubmit="handleEnroll(event)">
+                <div class="form-group">
+                    <label for="enrollQualification">Qualification</label>
+                    <input type="text" id="enrollQualification" placeholder="Your highest qualification" required>
+                </div>
+                <div class="form-group">
+                    <label for="enrollExperience">Prior Experience</label>
+                    <select id="enrollExperience" required>
+                        <option value="">Select your experience</option>
+                        <option value="none">No prior experience</option>
+                        <option value="beginner">Beginner (Self-taught)</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="enrollStart">Preferred Start Date</label>
+                    <input type="date" id="enrollStart" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Submit Enrollment</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <span class="logo-icon">✿</span>
+                <span class="logo-text">EKTA</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About Us</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#academy" class="nav-link">Academy</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <button class="btn btn-outline nav-auth-btn" id="navAuthBtn" onclick="openAuthModal()">Sign In</button>
+            </div>
+            <button class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <div class="hero-badge">✦ Premium Beauty Destination</div>
+            <h1 class="hero-title">
+                <span class="title-line">Unveil Your</span>
+                <span class="title-line title-accent">True Beauty</span>
+            </h1>
+            <p class="hero-subtitle">Where elegance meets expertise. Experience world-class beauty services and master the art of professional makeup at EKTA Ladies Beauty Parlor & Academy.</p>
+            <div class="hero-cta">
+                <a href="#services" class="btn btn-primary btn-lg" onclick="requireAuth(event, '#services')">
+                    <span>Enhance Your Look</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#academy" class="btn btn-glass btn-lg" onclick="requireAuth(event, '#academy')">
+                    <span>Learn Makeup Skills</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zM22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-number" data-target="500">0</span>+<span class="stat-label">Happy Clients</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat"><span class="stat-number" data-target="50">0</span>+<span class="stat-label">Students Trained</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat"><span class="stat-number" data-target="5">0</span>+<span class="stat-label">Years Experience</span></div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-image-wrapper">
+                <div class="hero-blob"></div>
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=750&fit=crop&q=80" alt="Beauty parlor services" class="hero-image">
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Scroll Down</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About Us</span>
+                <h2 class="section-title">Where Beauty <em>Blossoms</em></h2>
+                <p class="section-subtitle">Discover the story behind EKTA – a sanctuary of beauty and learning</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-col">
+                    <div class="about-image-stack">
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=500&fit=crop&q=80" alt="Makeup artist at work" class="about-img about-img-1">
+                        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=300&h=400&fit=crop&q=80" alt="Beauty products" class="about-img about-img-2">
+                        <div class="about-experience-badge">
+                            <span class="exp-number">5+</span>
+                            <span class="exp-text">Years of<br>Excellence</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-content-col">
+                    <h3 class="about-heading">We believe every woman deserves to feel <span class="text-gradient">beautiful & confident</span></h3>
+                    <p class="about-text">EKTA Ladies Beauty Parlor and Academy was founded with a simple mission – to empower women through beauty. Whether you're looking for a luxurious pampering session or aspiring to build a career in the beauty industry, EKTA is your destination.</p>
+                    <p class="about-text">Our team of experienced professionals brings passion, creativity, and expertise to every service and training session.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <div class="feature-icon">💆‍♀️</div>
+                            <div>
+                                <h4>Expert Services</h4>
+                                <p>Premium beauty treatments by certified professionals</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">🎓</div>
+                            <div>
+                                <h4>Professional Training</h4>
+                                <p>Hands-on learning with industry-standard techniques</p>
+                            </div>
+                        </div>
+                        <div class="about-feature">
+                            <div class="feature-icon">🌸</div>
+                            <div>
+                                <h4>Warm Atmosphere</h4>
+                                <p>A welcoming space designed for your comfort</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services-section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Our Services</span>
+                <h2 class="section-title">Enhance Your <em>Look</em></h2>
+                <p class="section-subtitle">Choose the perfect beauty package tailored to your needs</p>
+            </div>
+            <div class="services-grid">
+                <!-- Basic Glow Package -->
+                <div class="service-card" data-aos="fade-up">
+                    <div class="service-card-ribbon">Popular</div>
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=280&fit=crop&q=80" alt="Basic Glow Package">
+                        <div class="service-card-overlay"></div>
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Basic Glow Package</h3>
+                        <ul class="service-card-features">
+                            <li><span class="check">✓</span> Facial</li>
+                            <li><span class="check">✓</span> Threading</li>
+                            <li><span class="check">✓</span> Basic Makeup</li>
+                        </ul>
+                        <p class="service-card-desc">Perfect for everyday glowing skin. Get a refreshing facial paired with expert threading and a natural makeup look.</p>
+                        <div class="service-card-footer">
+                            <div class="service-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price-amount">₹1,499</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="openBookingModal('Basic Glow Package')">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bridal Preparation Package -->
+                <div class="service-card featured" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-card-ribbon featured-ribbon">Best Value</div>
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=400&h=280&fit=crop&q=80" alt="Bridal Preparation Package">
+                        <div class="service-card-overlay"></div>
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Bridal Preparation Package</h3>
+                        <ul class="service-card-features">
+                            <li><span class="check">✓</span> Bridal Makeup</li>
+                            <li><span class="check">✓</span> Hair Styling</li>
+                            <li><span class="check">✓</span> Skin Treatment</li>
+                        </ul>
+                        <p class="service-card-desc">Make your special day unforgettable with our complete bridal beauty package, designed to make you look radiant.</p>
+                        <div class="service-card-footer">
+                            <div class="service-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price-amount">₹8,999</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="openBookingModal('Bridal Preparation Package')">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Luxury Beauty Package -->
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-card-ribbon">Premium</div>
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=400&h=280&fit=crop&q=80" alt="Luxury Beauty Package">
+                        <div class="service-card-overlay"></div>
+                    </div>
+                    <div class="service-card-body">
+                        <h3 class="service-card-title">Luxury Beauty Package</h3>
+                        <ul class="service-card-features">
+                            <li><span class="check">✓</span> Advanced Facial</li>
+                            <li><span class="check">✓</span> Hair Spa</li>
+                            <li><span class="check">✓</span> Professional Makeup</li>
+                        </ul>
+                        <p class="service-card-desc">Indulge in the ultimate beauty experience with our luxury package featuring premium treatments and products.</p>
+                        <div class="service-card-footer">
+                            <div class="service-price">
+                                <span class="price-label">Starting from</span>
+                                <span class="price-amount">₹4,999</span>
+                            </div>
+                            <button class="btn btn-primary" onclick="openBookingModal('Luxury Beauty Package')">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="services-quote">
+                <blockquote>
+                    <span class="quote-mark">"</span>
+                    Let's not wait for the perfect look.
+                    <span class="quote-mark">"</span>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academy Section -->
+    <section class="section academy-section" id="academy">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Academy</span>
+                <h2 class="section-title">Learn Makeup <em>Skills</em></h2>
+                <p class="section-subtitle">Launch your career in the beauty industry with our professional training</p>
+            </div>
+            <div class="academy-card">
+                <div class="academy-card-visual">
+                    <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&h=500&fit=crop&q=80" alt="Makeup training academy">
+                    <div class="academy-badge-group">
+                        <div class="academy-badge">
+                            <span class="badge-icon">📍</span>
+                            <span>Badhoe</span>
+                        </div>
+                        <div class="academy-badge">
+                            <span class="badge-icon">🏫</span>
+                            <span>Offline Course</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="academy-card-content">
+                    <div class="academy-course-tag">Featured Course</div>
+                    <h3 class="academy-course-title">Professional Makeup & Beauty Training</h3>
+                    <p class="academy-course-desc">Master the art of beauty with our comprehensive training program. Learn from industry professionals and gain hands-on experience with real clients.</p>
+                    <div class="academy-features-grid">
+                        <div class="academy-feature-item">
+                            <span class="af-icon">💄</span>
+                            <span>Professional Makeup Techniques</span>
+                        </div>
+                        <div class="academy-feature-item">
+                            <span class="af-icon">🧴</span>
+                            <span>Skin Care Training</span>
+                        </div>
+                        <div class="academy-feature-item">
+                            <span class="af-icon">👰</span>
+                            <span>Bridal Makeup Skills</span>
+                        </div>
+                        <div class="academy-feature-item">
+                            <span class="af-icon">🤲</span>
+                            <span>Practical Hands-on Training</span>
+                        </div>
+                    </div>
+                    <div class="academy-price-row">
+                        <div class="academy-price">
+                            <span class="ap-label">Course Fee</span>
+                            <span class="ap-amount">₹12,000</span>
+                        </div>
+                        <button class="btn btn-primary btn-lg" onclick="openEnrollModal()">Join Course</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2 class="section-title">What Our Clients <em>Say</em></h2>
+            </div>
+            <div class="testimonials-scroll">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"The bridal package was absolutely incredible! I felt like a princess on my wedding day. The team was so professional and caring."</p>
+                    <div class="testimonial-author">
+                        <div class="ta-avatar">P</div>
+                        <div>
+                            <div class="ta-name">Priya Sharma</div>
+                            <div class="ta-role">Bride</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"I enrolled in the makeup course and it changed my career completely. The practical training was amazing, and I now run my own beauty business!"</p>
+                    <div class="testimonial-author">
+                        <div class="ta-avatar">A</div>
+                        <div>
+                            <div class="ta-name">Anjali Verma</div>
+                            <div class="ta-role">Academy Graduate</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"EKTA is my go-to parlor for all beauty needs. The facial treatments are luxurious and the results speak for themselves. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="ta-avatar">S</div>
+                        <div>
+                            <div class="ta-name">Sneha Patel</div>
+                            <div class="ta-role">Regular Client</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Contact <em>Us</em></h2>
+                <p class="section-subtitle">We'd love to hear from you. Reach out for appointments, inquiries, or just to say hello!</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-cards">
+                    <div class="contact-info-card">
+                        <div class="ci-icon">📍</div>
+                        <h4>Visit Us</h4>
+                        <p>EKTA Ladies Beauty Parlor<br>Badhoe</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="ci-icon">📞</div>
+                        <h4>Call Us</h4>
+                        <p>+91 XXXXX XXXXX</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="ci-icon">✉️</div>
+                        <h4>Email Us</h4>
+                        <p>contact@ektaparlor.com</p>
+                    </div>
+                    <div class="contact-info-card">
+                        <div class="ci-icon">🕐</div>
+                        <h4>Working Hours</h4>
+                        <p>Mon – Sat: 10 AM – 7 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+                <div class="contact-form-card">
+                    <h3>Send us a Message</h3>
+                    <form onsubmit="handleContact(event)">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" id="contactName" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" placeholder="What's this about?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" rows="4" placeholder="Your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#home" class="nav-logo">
+                        <span class="logo-icon">✿</span>
+                        <span class="logo-text">EKTA</span>
+                    </a>
+                    <p class="footer-desc">Your trusted destination for premium beauty services and professional makeup training. Empowering women through beauty since day one.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="WhatsApp">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#academy">Academy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Basic Glow Package</a></li>
+                        <li><a href="#services">Bridal Preparation</a></li>
+                        <li><a href="#services">Luxury Beauty</a></li>
+                        <li><a href="#academy">Makeup Training</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>Badhoe</li>
+                        <li>+91 XXXXX XXXXX</li>
+                        <li>contact@ektaparlor.com</li>
+                        <li>Mon – Sat: 10 AM – 7 PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EKTA Ladies Beauty Parlor & Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
